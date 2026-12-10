@@ -36,3 +36,9 @@ def get_item(item_id: int) -> Item:
     if item is None:
         raise HTTPException(status_code=404, detail="Запис не знайдено")
     return item
+
+@app.delete("/items/{item_id}", status_code=204)
+def delete_item(item_id: int) -> None:
+    deleted = storage.delete(item_id)
+    if not deleted:
+        raise HTTPException(status_code=404, detail="Запис не знайдено")
