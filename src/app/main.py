@@ -4,7 +4,7 @@ from fastapi import FastAPI, HTTPException
 
 from app import __version__
 from app.config import settings
-from app.models import Item, ItemCreate, ItemStatus, ItemUpdate
+from app.models import Item, ItemCreate, ItemStatus
 from app.storage import storage
 
 app = FastAPI(title=settings.app_name, version=__version__)
@@ -53,11 +53,3 @@ def delete_item(item_id: int) -> None:
     deleted = storage.delete(item_id)
     if not deleted:
         raise HTTPException(status_code=404, detail="Запис не знайдено")
-
-
-@app.patch("/items/{item_id}", response_model=Item)
-def update_item(item_id: int, payload: ItemUpdate) -> Item:
-    item = storage.update(item_id, payload)
-    if item is None:
-        raise HTTPException(status_code=404, detail="Запис не знайдено")
-    return item
