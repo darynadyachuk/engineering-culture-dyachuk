@@ -17,6 +17,7 @@ dependencies = [
 dev = [
     "pytest>=8.3",
     "httpx2>=0.28",
+    "pre-commit>=3.7.0",
     "ruff>=0.7",
 ]
 
