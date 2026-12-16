@@ -1,3 +1,5 @@
+[![CI](https://github.com/darynadyachuk/engineering-culture-dyachuk/actions/workflows/ci.yml/badge.svg)](https://github.com/darynadyachuk/engineering-culture-dyachuk/actions/workflows/ci.yml)
+
 # Афіша подій (Event Board API)
 
 Вебсервіс на FastAPI для публікації, перегляду та керування анонсами заходів — лекцій, воркшопів, культурних і студентських подій. Проєкт створений для організаторів, які централізовано розміщують інформацію про події зі статусом і датою проведення, а також для відвідувачів, які переглядають актуальні анонси. Сервіс надає REST API для створення, отримання списку та перегляду окремих записів про події.
