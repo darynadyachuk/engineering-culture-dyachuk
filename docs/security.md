@@ -17,3 +17,26 @@
 
 ### Чи достатньо добре
 Перевіряємо автотестами, сканером gitleaks і зеленим станом Dependabot alerts. Повертаємося до документа при додаванні БД, автентифікації або нових зовнішніх інтеграцій.
+
+## 2. Аудит і усунення витоку секрету (PR #28)
+- Проведено перевірку репозиторію `engineering-culture-dyachuk` за допомогою `gitleaks`.
+- Виявлено **3 випадки** витоку хардкодженого ключа `INTERNAL_API_KEY` у `src/app/summary.py` (коміт `b269f6db...`).
+- Видалено хардкоджений ключ `INTERNAL_API_KEY` із коду `src/app/summary.py`.
+- Додано читання ключа зі змінної оточення (`os.getenv`) із порівнянням за сталий час (`secrets.compare_digest`) та поверненням `503 Service Unavailable`, якщо ключ не задано.
+- Оновлено `tests/test_summary.py` (використано `monkeypatch`, додано перевірки на `401` та `503`).
+- Додано порожню змінну `INTERNAL_API_KEY=` у `.env.example`.
+
+## 3. Налаштування безпеки на GitHub
+У розділі **Settings → Advanced Security** увімкнено:
+- **Dependency graph:** `On`
+- **Dependabot alerts:** `On`
+- **Dependabot security updates:** `On`
+- **Secret Protection (Secret scanning):** `Enabled`
+- **Push protection:** `On`
+- **Private vulnerability reporting:** `Enabled`
+
+Додано конфігурацію `.github/dependabot.yml` для щотижневої перевірки залежностей `pip` у кореневій директорії `/`.
+
+## 4. Усунення вразливостей у залежностях (PR #32)
+- Оновлено `jinja2` з `3.1.5` до `3.1.6` (автоматичний PR від Dependabot).
+- Перевірено проходження тестів: `make test` — усі тести пройшли успішно.
