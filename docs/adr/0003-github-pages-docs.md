@@ -2,7 +2,7 @@
 
 ## Статус
 
-Запропоновано
+Прийнято (PR #38, оновлення документації у PR #40)
 
 ## Контекст
 
@@ -10,7 +10,7 @@
 
 ## Рішення
 
-Ми публікуємо документацію на GitHub Pages безпосередньо з каталогу `docs/` за допомогою workflow `.github/workflows/pages.yml` (`actions/configure-pages`, `actions/jekyll-build-pages` із `source: ./docs`, `actions/upload-pages-artifact` та `actions/deploy-pages`), запускаючи його при змінах у `docs/**` або самому workflow у гілці `main`, а також вручну через `workflow_dispatch`. Точкою входу на сайті виступає `docs/index.md` із посиланнями на ключові документи, а в `README.md` додано пряме посилання на сайт документації.
+Ми публікуємо документацію на GitHub Pages безпосередньо з каталогу `docs/` за допомогою workflow `.github/workflows/pages.yml` (`actions/configure-pages`, `actions/jekyll-build-pages` із `source: ./docs`, `actions/upload-pages-artifact` та `actions/deploy-pages`), запускаючи його при змінах у `docs/**` або самому workflow у гілці `main`, а також вручну через `workflow_dispatch`. Точкою входу на сайті виступає `docs/index.md` із посиланнями на ключові документи, а в `README.md` додано пряме посилання на сайт документації. Оновлення runbook у межах цієї роботи зафіксовано в PR #40.
 
 ## Наслідки
 
