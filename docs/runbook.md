@@ -10,16 +10,28 @@ make run
 ## Як перевірити, що сервіс живий
 
 ```bash
-curl -i http://127.0.0.1:8000/health
+curl -i http://127.0.0.1:8000/health(http://127.0.0.1:8000/health)
 ```
 
 Очікувана відповідь: HTTP `200`.
 
-## Де логи
+## Як подивитись стан сервісу
 
 ```bash
-docker logs <container_id_or_name>
+curl -s http://127.0.0.1:8000/metrics(http://127.0.0.1:8000/metrics)
 ```
+
+Лічильники зберігаються в пам'яті процесу і після перезапуску сервісу обнуляються.
+
+## Де логи
+
+Логи пишуться у `stdout` (під час запуску в Codespace/локально зберігаються у файл, наприклад `service2.log`):
+
+```bash
+APP_ENV=local make run > service2.log 2>&1
+```
+
+(У контейнері за потреби: `docker logs <container_id_or_name>`.)
 
 ## Як відкотити реліз
 
